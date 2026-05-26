@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="header">
+    <button (click)="voltar()" class="btn btn-back">← Voltar</button>
+    <h2>Detalhes do Aluno</h2>
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      Carregando detalhes...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!loading && aluno) {
+    <div class="detalhes-card">
+      <div class="info-group">
+        <label>RA:</label>
+        <span class="info-value">{{ aluno!.ra }}</span>
+      </div>
+
+      <div class="info-group">
+        <label>Nome:</label>
+        <span class="info-value">{{ aluno!.nome }}</span>
+      </div>
+
+      <div class="info-group">
+        <label>Quantidade de Disciplinas:</label>
+        <span class="info-value">{{ aluno!.disciplinas.length }}</span>
+      </div>
+
+      <div class="disciplinas-section">
+        <h3>Disciplinas Vinculadas</h3>
+        @if (aluno!.disciplinas.length === 0) {
+          <div class="no-data">
+            Nenhuma disciplina vinculada.
+          </div>
+        }
+        @if (aluno!.disciplinas.length > 0) {
+          <ul class="disciplinas-list">
+            @for (disciplina of aluno!.disciplinas; track disciplina.codigo) {
+              <li>
+                <strong>{{ disciplina.nome }}</strong> ({{ disciplina.codigo }}) - Professor: {{ disciplina.professor }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="actions">
+        <button (click)="editar()" class="btn btn-edit">✏️ Editar Aluno</button>
+        <button (click)="verDisciplinas()" class="btn btn-disciplinas">📚 Ver Todas Disciplinas</button>
+      </div>
+    </div>
+  }
+</div>

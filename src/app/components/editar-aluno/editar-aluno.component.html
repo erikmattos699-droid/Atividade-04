@@ -1,0 +1,133 @@
+<div class="container">
+  <div class="header">
+    <h2>Editar Aluno</h2>
+    <p class="subtitle">RA: {{ alunoRa }}</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      Carregando dados do aluno...
+    </div>
+  }
+
+  @if (errorMessage && !loading) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="success-message">
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (!loading) {
+    <form [formGroup]="alunoForm" (ngSubmit)="onSubmit()">
+      <div class="form-section">
+        <h3>Dados Pessoais</h3>
+
+        <div class="form-group">
+          <label for="nome">Nome do Aluno *</label>
+          <input
+            type="text"
+            id="nome"
+            formControlName="nome"
+            class="form-control"
+            [class.is-invalid]="alunoForm.get('nome')?.invalid && alunoForm.get('nome')?.touched"
+          >
+          @if (alunoForm.get('nome')?.invalid && alunoForm.get('nome')?.touched) {
+            <div class="invalid-feedback">
+              Nome é obrigatório e deve ter pelo menos 3 caracteres.
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Disciplinas</h3>
+          <button type="button" (click)="adicionarDisciplina()" class="btn btn-add">
+            + Adicionar Disciplina
+          </button>
+        </div>
+
+        @if (disciplinasFormArray.length === 0) {
+          <div class="info-message">
+            Nenhuma disciplina cadastrada. Clique em "Adicionar Disciplina" para começar.
+          </div>
+        }
+
+        @for (control of disciplinasFormArray.controls; track $index) {
+          <div [formGroup]="getFormGroup(control)" class="disciplina-card">
+            <div class="disciplina-header">
+              <h4>Disciplina {{ $index + 1 }}</h4>
+              <button type="button" (click)="removerDisciplina($index)" class="btn btn-remove">
+                ✖ Remover
+              </button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label [attr.for]="'codigo-' + $index">Código da Disciplina *</label>
+                <input
+                  type="text"
+                  [id]="'codigo-' + $index"
+                  formControlName="codigo"
+                  class="form-control"
+                  [class.is-invalid]="getFormGroup(control).get('codigo')?.invalid && getFormGroup(control).get('codigo')?.touched"
+                >
+                @if (getFormGroup(control).get('codigo')?.invalid && getFormGroup(control).get('codigo')?.touched) {
+                  <div class="invalid-feedback">
+                    Código é obrigatório.
+                  </div>
+                }
+              </div>
+
+              <div class="form-group">
+                <label [attr.for]="'nome-' + $index">Nome da Disciplina *</label>
+                <input
+                  type="text"
+                  [id]="'nome-' + $index"
+                  formControlName="nome"
+                  class="form-control"
+                  [class.is-invalid]="getFormGroup(control).get('nome')?.invalid && getFormGroup(control).get('nome')?.touched"
+                >
+                @if (getFormGroup(control).get('nome')?.invalid && getFormGroup(control).get('nome')?.touched) {
+                  <div class="invalid-feedback">
+                    Nome é obrigatório.
+                  </div>
+                }
+              </div>
+
+              <div class="form-group">
+                <label [attr.for]="'professor-' + $index">Professor *</label>
+                <input
+                  type="text"
+                  [id]="'professor-' + $index"
+                  formControlName="professor"
+                  class="form-control"
+                  [class.is-invalid]="getFormGroup(control).get('professor')?.invalid && getFormGroup(control).get('professor')?.touched"
+                >
+                @if (getFormGroup(control).get('professor')?.invalid && getFormGroup(control).get('professor')?.touched) {
+                  <div class="invalid-feedback">
+                    Professor é obrigatório.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" (click)="cancelar()" class="btn btn-cancel">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="alunoForm.invalid || saving" class="btn btn-save">
+          {{ saving ? 'Salvando...' : 'Salvar Alterações' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

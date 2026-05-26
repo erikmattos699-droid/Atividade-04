@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>Lista de Alunos</h2>
+
+  @if (loading) {
+    <div class="loading">
+      Carregando alunos...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!loading && alunos.length === 0) {
+    <div class="info-message">
+      Nenhum aluno cadastrado.
+    </div>
+  }
+
+  @if (!loading && alunos.length > 0) {
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>RA</th>
+            <th>Nome</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (aluno of alunos; track aluno.ra) {
+            <tr>
+              <td>{{ aluno.ra }}</td>
+              <td>{{ aluno.nome }}</td>
+              <td class="actions">
+                <button (click)="verDetalhes(aluno.ra)" class="btn btn-info btn-sm">
+                  👁️ Detalhes
+                </button>
+                <button (click)="editarAluno(aluno.ra)" class="btn btn-warning btn-sm">
+                  ✏️ Editar
+                </button>
+                <button (click)="verDisciplinas(aluno.ra)" class="btn btn-secondary btn-sm">
+                  📚 Disciplinas
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

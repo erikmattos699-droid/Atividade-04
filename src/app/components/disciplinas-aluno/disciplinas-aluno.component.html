@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="header">
+    <button (click)="voltar()" class="btn btn-back">← Voltar para Detalhes</button>
+    <button (click)="voltarParaLista()" class="btn btn-list">📋 Voltar para Lista</button>
+  </div>
+
+  <h2>Disciplinas de {{ alunoNome }}</h2>
+  <p class="subtitle">RA: {{ alunoRa }}</p>
+
+  @if (loading) {
+    <div class="loading">
+      Carregando disciplinas...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!loading && disciplinas.length === 0) {
+    <div class="info-message">
+      Este aluno não está matriculado em nenhuma disciplina.
+    </div>
+  }
+
+  @if (!loading && disciplinas.length > 0) {
+    <div class="disciplinas-grid">
+      @for (disciplina of disciplinas; track disciplina.codigo) {
+        <div class="disciplina-card">
+          <div class="disciplina-header">
+            <span class="codigo">{{ disciplina.codigo }}</span>
+          </div>
+          <div class="disciplina-body">
+            <h3>{{ disciplina.nome }}</h3>
+            <div class="professor">
+              <span class="label">Professor:</span>
+              <span class="value">{{ disciplina.professor }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
